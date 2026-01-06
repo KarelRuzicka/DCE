@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bleeper</title>
+    <link href="{{ url_for('static', path='/style.css') }}" rel="stylesheet">
+</head>
+<body>
+    <h1>Bleeper</h1>
+    
+    <div class="compose-box clearfix">
+        <form action="{{ url_for('create_bleep')}}" method="post">
+            <textarea name="content" placeholder="What's happening?" required maxlength="256"></textarea>
+            <button type="submit">Bleep</button>
+        </form>
+    </div>
+
+    <div class="refresh-container">
+        <a href="/" class="refresh-btn">🔄 Refresh Feed</a>
+    </div>
+
+    <div id="feed">
+        {% for bleep in bleeps %}
+        <div class="bleep">
+            <div class="bleep-content">{{ bleep.content }}</div>
+            {% if bleep.created_at %}
+            <div class="bleep-meta">Posted: <span class="utc-date" data-utc="{{ bleep.created_at }}"></span></div>
+            {% endif %}
+        </div>
+        {% else %}
+        <div class="bleep" style="text-align: center; color: #657786;">
+            No bleeps yet. Be the first to bleep!
+        </div>
+        {% endfor %}
+    </div>
+    <div style="color: #aaa; font-size: 0.8em; text-align: right; margin-top: 2em;">
+        Served by: <strong>{{ served_by }}</strong>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.utc-date').forEach(el => {
+                const utcDate = el.getAttribute('data-utc');
+                if (utcDate) {
+                    // Ensure ISO format (replace space with T) and treat as UTC
+                    let dateInput = utcDate.replace(' ', 'T');
+                    if (!dateInput.endsWith('Z') && !/[+-]\d{2}:?\d{2}$/.test(dateInput)) {
+                        dateInput += 'Z';
+                    }
+                    const date = new Date(dateInput);
+                    const dateStr = date.toLocaleDateString('en-US', {
+                        year: 'numeric',
+                        month: 'short',
+                        day: '2-digit'
+                    });
+                    const timeStr = date.toLocaleTimeString('en-US', {
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        hour12: true
+                    });
+                    el.textContent = `${dateStr} at ${timeStr}`;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

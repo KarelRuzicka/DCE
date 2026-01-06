@@ -1,0 +1,80 @@
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #f5f8fa;
+}
+h1 {
+    color: #1da1f2;
+    text-align: center;
+}
+.compose-box {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+}
+textarea {
+    width: 100%;
+    height: 80px;
+    border: 1px solid #e1e8ed;
+    border-radius: 5px;
+    padding: 10px;
+    resize: none;
+    box-sizing: border-box;
+    font-family: inherit;
+    margin-bottom: 10px;
+}
+button {
+    background-color: #1da1f2;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    float: right;
+}
+button:hover {
+    background-color: #1a91da;
+}
+.clearfix::after {
+    content: "";
+    clear: both;
+    display: table;
+}
+.refresh-container {
+    text-align: center;
+    margin-bottom: 20px;
+}
+.refresh-btn {
+    color: #1da1f2;
+    text-decoration: none;
+    font-weight: bold;
+}
+.bleep {
+    background: white;
+    padding: 15px;
+    border-bottom: 1px solid #e1e8ed;
+    border-radius: 0;
+}
+.bleep:first-child {
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+}
+.bleep:last-child {
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+    border-bottom: none;
+}
+.bleep-content {
+    font-size: 16px;
+    line-height: 1.4;
+}
+.bleep-meta {
+    color: #657786;
+    font-size: 12px;
+    margin-top: 5px;
+}

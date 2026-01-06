@@ -1,0 +1,8 @@
+- name: Install common utilities
+  apt:
+    update_cache: yes
+    pkg:
+      - mc
+      - curl
+      - jq
+      - rsync

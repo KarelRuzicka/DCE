@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      containers:
+        - name: backend
+          image: karelr/dce-backend:latest
+          ports:
+            - containerPort: 80
+          env:
+            - name: DB_HOST
+              value: "db"
+            - name: DB_PORT
+              value: "3306"
+            - name: DB_USER
+              value: "app_user"
+            - name: DB_PASSWORD
+              value: "app_password"
+            - name: DB_NAME
+              value: "app_db"
+            - name: DB_POOL_SIZE
+              value: "100"
+            - name: DB_POOL_OVERFLOW
+              value: "100"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+spec:
+  selector:
+    app: backend
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80

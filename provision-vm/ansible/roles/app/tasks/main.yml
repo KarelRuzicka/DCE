@@ -1,0 +1,37 @@
+---
+- name: Create application root directory
+  file:
+    path: /app
+    state: directory
+    mode: '0755'
+
+- name: Copy app source code
+  synchronize:
+    src: "{{ playbook_dir }}/../../app/"
+    dest: /app/
+    recursive: yes
+    delete: yes
+    rsync_opts:
+      - "--exclude=.venv"
+      - "--exclude=__pycache__"
+      - "--exclude=.git"
+      - "--exclude=.vscode"
+      - "--exclude=.env"
+
+- name: Create docker directory
+  file:
+    path: /docker
+    state: directory
+    mode: '0755'
+
+- name: Copy docker configuration
+  synchronize:
+    src: "{{ playbook_dir }}/../../docker/"
+    dest: /docker/
+    recursive: yes
+    delete: yes
+
+- name: Start application with Docker Compose
+  shell: docker compose up -d --build
+  args:
+    chdir: /docker

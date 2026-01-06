@@ -1,0 +1,10 @@
+---
+all:
+  hosts:
+%{ for ip in ip_list ~}
+    ${ip}:
+%{ endfor ~}
+
+  vars:
+    ansible_user: root
+    ansible_ssh_private_key_file: ${private_key_path}

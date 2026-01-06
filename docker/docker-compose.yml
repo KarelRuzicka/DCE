@@ -1,0 +1,55 @@
+services:
+  frontend:
+    build:
+      context: ../app/frontend
+    environment:
+      BACKEND_URL: http://backend:80
+    ports:
+      - "8080:80"
+    networks:
+      - frontend_network
+    restart: unless-stopped
+    depends_on:
+      - backend
+
+  backend:
+    build:
+      context: ../app/backend
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_USER: app_user
+      DB_PASSWORD: app_password
+      DB_NAME: app_db
+      DB_POOL_SIZE: 100
+      DB_POOL_OVERFLOW: 100
+    networks:
+      - backend_network
+      - frontend_network
+    restart: unless-stopped
+    depends_on:
+      - db
+    deploy:
+      replicas: 5
+
+  db:
+    image: mariadb:10.11
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: app_db
+      MYSQL_USER: app_user
+      MYSQL_PASSWORD: app_password
+    volumes:
+      - db_data:/var/lib/mysql
+    restart: unless-stopped
+    networks:
+      - backend_network
+
+networks:
+  backend_network:
+    driver: bridge
+  frontend_network:
+    driver: bridge
+
+volumes:
+  db_data:
